@@ -213,7 +213,61 @@ for(const s of[-1,1]){
 /* hava yastığı qapağı */
 shape([[-.064,.056],[-.03,.068],[.03,.068],[.064,.056],[.073,.01],[.048,-.052],[.02,-.064],[-.02,-.064],[-.048,-.052],[-.073,.01]],.022,leather,.002);
 mesh(new T.TorusGeometry(.027,.0028,10,40),alu,sp,0,.004,.031);
-const badge=canvas(128,128,g=>{g.fillStyle='#000';g.beginPath();g.arc(64,64,62,0,7);g.fill();g.fillStyle='#d8dade';g.font='italic bold 58px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('VR',62,66)}).t;
+const badge = canvas(128,128,g=>{
+  const cx=64, cy=64;
+
+  // Qara xarici dairə
+  g.fillStyle='#080808';
+  g.beginPath();
+  g.arc(cx,cy,62,0,Math.PI*2);
+  g.fill();
+
+  // Gümüşü haşiyə
+  g.strokeStyle='#b9c5ca';
+  g.lineWidth=3;
+  g.stroke();
+
+  // Daxili dairə
+  g.fillStyle='#151515';
+  g.beginPath();
+  g.arc(cx,cy,39,0,Math.PI*2);
+  g.fill();
+
+  // Mavi və ağ dörd hissə
+  const colors=['#42a8dc','#f5f5f5','#f5f5f5','#2785b5'];
+  const angles=[
+    [Math.PI,Math.PI*1.5],
+    [Math.PI*1.5,Math.PI*2],
+    [Math.PI/2,Math.PI],
+    [0,Math.PI/2]
+  ];
+
+  angles.forEach((a,i)=>{
+    g.beginPath();
+    g.moveTo(cx,cy);
+    g.arc(cx,cy,35,a[0],a[1]);
+    g.closePath();
+    g.fillStyle=colors[i];
+    g.fill();
+    g.strokeStyle='#111';
+    g.lineWidth=1.5;
+    g.stroke();
+  });
+
+  // BMW yazısı
+  g.fillStyle='white';
+  g.font='bold 19px Arial';
+  g.textAlign='center';
+  g.textBaseline='middle';
+  g.fillText('BMW',64,17);
+
+  // Parlaq metal effekti
+  g.strokeStyle='#dce7eb';
+  g.lineWidth=1;
+  g.beginPath();
+  g.arc(cx,cy,60,0,Math.PI*2);
+  g.stroke();
+});
 mesh(new T.CircleGeometry(.025,40),new T.MeshBasicMaterial({map:badge}),sp,0,.004,.0315);
 label('AIRBAG',.05,.05,0,-.045,.031);
 cyl(.038,.2,piano,0,0,-.11,wh);
